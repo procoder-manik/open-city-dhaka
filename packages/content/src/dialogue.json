@@ -1394,6 +1394,134 @@
       "emotion": "angry",
       "bn": "তেল শেষ! এখন কি হাঁইটা পালামু?",
       "en": "Out of fuel! Now I run away on foot?"
+    },
+    {
+      "id": "hero.rob.1",
+      "speaker": "hero",
+      "situation": "rob",
+      "emotion": "angry",
+      "bn": "ক্যাশ খোলেন! চুপচাপ, কোনো আওয়াজ না।",
+      "en": "Open the till! Quietly, not a sound."
+    },
+    {
+      "id": "hero.rob.2",
+      "speaker": "hero",
+      "situation": "rob",
+      "emotion": "smug",
+      "bn": "আজকের বেচাকেনা আমার। আপনার কাল ভালো যাবে, ইনশাল্লাহ।",
+      "en": "Today's sales are mine. Tomorrow will be better for you, inshallah."
+    },
+    {
+      "id": "hero.rob.3",
+      "speaker": "hero",
+      "situation": "rob",
+      "emotion": "angry",
+      "bn": "হাত উপরে! টাকা ব্যাগে ভরেন, তাড়াতাড়ি!",
+      "en": "Hands up! Money in the bag, quick!"
+    },
+    {
+      "id": "hero.extort.1",
+      "speaker": "hero",
+      "situation": "extort",
+      "emotion": "smug",
+      "bn": "এলাকার নিরাপত্তা ফি, ভাই। মোস্তফা থাকলে দোকান নিরাপদ।",
+      "en": "Neighbourhood security fee, bro. With Mostofa around, your shop is safe."
+    },
+    {
+      "id": "hero.extort.2",
+      "speaker": "hero",
+      "situation": "extort",
+      "emotion": "smug",
+      "bn": "এই সপ্তাহের চাঁদাটা দেন। রসিদ লাগবে না, বিশ্বাসই আসল।",
+      "en": "This week's fee, please. No receipt needed, trust is everything."
+    },
+    {
+      "id": "hero.extort.3",
+      "speaker": "hero",
+      "situation": "extort",
+      "emotion": "neutral",
+      "bn": "দোকান চালাইতে চাইলে মাসোহারা দিতে হয়, নিয়ম।",
+      "en": "Want to keep the shop running? Monthly dues. That's the rule."
+    },
+    {
+      "id": "shopkeeper.robbed.1",
+      "speaker": "shopkeeper",
+      "situation": "robbed",
+      "emotion": "scared",
+      "bn": "নেন নেন, সব নেন! শুধু গুলি কইরেন না!",
+      "en": "Take it, take it all! Just don't shoot!"
+    },
+    {
+      "id": "shopkeeper.robbed.2",
+      "speaker": "shopkeeper",
+      "situation": "robbed",
+      "emotion": "scared",
+      "bn": "সারাদিনের বেচাকেনা… আল্লাহ বিচার করবে!",
+      "en": "The whole day's sales… God will judge you!"
+    },
+    {
+      "id": "shopkeeper.robRefuse.1",
+      "speaker": "shopkeeper",
+      "situation": "robRefuse",
+      "emotion": "smug",
+      "bn": "খালি হাতে ডাকাতি? আগে একটা খেলনা পিস্তল তো আনেন!",
+      "en": "Robbery empty-handed? At least bring a toy pistol first!"
+    },
+    {
+      "id": "shopkeeper.extortPaid.1",
+      "speaker": "shopkeeper",
+      "situation": "extortPaid",
+      "emotion": "scared",
+      "bn": "এই নেন… তয় পরের মাসে একটু কম নিয়েন।",
+      "en": "Here… but take a bit less next month."
+    },
+    {
+      "id": "shopkeeper.extortRefuse.1",
+      "speaker": "shopkeeper",
+      "situation": "extortRefuse",
+      "emotion": "angry",
+      "bn": "কিসের চাঁদা? আপনারে চিনি না, যান এখান থেকে!",
+      "en": "What fee? I don't know you, get lost!"
+    },
+    {
+      "id": "teaChacha.robbed.1",
+      "speaker": "teaChacha",
+      "situation": "robbed",
+      "emotion": "scared",
+      "bn": "বাবা, চায়ের দোকানের ক্যাশে আর কয় টাকা থাকে! নিয়া যাও।",
+      "en": "Son, how much can a tea stall's till hold! Take it."
+    },
+    {
+      "id": "teaChacha.robbed.2",
+      "speaker": "teaChacha",
+      "situation": "robbed",
+      "emotion": "scared",
+      "bn": "তোমার বাপেরে চিনতাম রে মোস্তফা… এই দিন দেখাইলা!",
+      "en": "I knew your father, Mostofa… and you show me this day!"
+    },
+    {
+      "id": "teaChacha.robRefuse.1",
+      "speaker": "teaChacha",
+      "situation": "robRefuse",
+      "emotion": "happy",
+      "bn": "হা হা! ঘুষি দেখাইয়া ক্যাশ চাও? আগে চা খাও, মাথা ঠান্ডা করো।",
+      "en": "Ha ha! Asking for the till with a fist? Have tea first, cool your head."
+    },
+    {
+      "id": "teaChacha.extortPaid.1",
+      "speaker": "teaChacha",
+      "situation": "extortPaid",
+      "emotion": "scared",
+      "bn": "নাও বাবা… চা বেইচা চাঁদা দিতে দিতে জীবন গেল।",
+      "en": "Take it, son… my life went paying fees from selling tea."
+    },
+    {
+      "id": "teaChacha.extortRefuse.1",
+      "speaker": "teaChacha",
+      "situation": "extortRefuse",
+      "emotion": "angry",
+      "bn": "চাঁদা? তোমারে কোলে-পিঠে মানুষ করছি, আর তুমি চাঁদা চাও!",
+      "en": "A fee? I practically raised you, and you ask me for a fee!"
     }
   ]
 }

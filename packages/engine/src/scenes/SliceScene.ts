@@ -10,6 +10,7 @@ import {
 import { Blackout, Rain, WeatherCycle, type WeatherMode } from '../world/Weather';
 import { DEFAULT_PREFS, type GamePrefs } from '../state/prefs';
 import { StationSystem } from '../gameplay/Stations';
+import { extort, robTill } from '../gameplay/Shops';
 import { StationProps } from '../world/StationProps';
 import { Humanoid } from '../actors/Humanoid';
 import { Npc, TALK_LABELS, defaultNpcs, type TalkOption } from '../actors/Npc';
@@ -816,6 +817,38 @@ export class SliceScene {
           0.25,
         );
         this.audio?.coin();
+        break;
+      }
+      case 'rob':
+      case 'extort': {
+        if (!npc.till) break;
+        const facts = {
+          armed: this.arsenal.weapon === 'pistol' && this.arsenal.ammo > 0,
+          fear: npc.fear,
+          notoriety: this.hud.notoriety,
+        };
+        const r = option === 'rob' ? robTill(npc.till, facts) : extort(npc.till, facts);
+        this.dialogue.interrupt('hero', option, this.hero);
+        if (!r.ok) {
+          // Not scared enough: the shopkeeper laughs it off (threaten or draw a gun first)
+          this.dialogue.say(sp, option === 'rob' ? 'robRefuse' : 'extortRefuse', h, 0.25);
+          break;
+        }
+        this.hud.taka += r.amount;
+        this.audio?.coin();
+        if (option === 'rob') {
+          npc.surrender(6);
+          this.hud.notoriety += 3;
+          this.hud.publicLove = Math.max(0, this.hud.publicLove - 2);
+          this.crimeEvent('robbery');
+          this.dialogue.say(sp, 'robbed', h, 0.2);
+        } else {
+          npc.fear = Math.max(npc.fear, 0.7);
+          this.hud.notoriety += 1;
+          this.hud.publicLove = Math.max(0, this.hud.publicLove - 1);
+          this.crimeEvent('extortion');
+          this.dialogue.say(sp, 'extortPaid', h, 0.25);
+        }
         break;
       }
       case 'grab':
@@ -1654,7 +1687,12 @@ export class SliceScene {
         dmg: totalDamage(v.cond),
         spare: !!v.spare,
       })),
-      npcs: this.npcs.map((n) => ({ id: n.def.id, pos: r(n.position) })),
+      npcs: this.npcs.map((n) => ({
+        id: n.def.id,
+        pos: r(n.position),
+        till: n.till ? { ...n.till } : null,
+        options: n.options,
+      })),
       hour: +this.env.hour.toFixed(2),
       cityChunks: this.city?.loadedCount ?? 0,
       traffic: this.traffic?.activeCount ?? 0,

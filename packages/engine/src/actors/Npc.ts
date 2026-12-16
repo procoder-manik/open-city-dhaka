@@ -1,8 +1,9 @@
 import * as THREE from 'three/webgpu';
 import { Humanoid, NPC_LOOKS, type HumanoidLook } from './Humanoid';
+import { canExtort, canRob, newTill, tickTill, type ShopTill } from '../gameplay/Shops';
 
 export type NpcKind = 'person' | 'stall' | 'shop';
-export type TalkOption = 'greet' | 'threaten' | 'snatch' | 'order' | 'grab';
+export type TalkOption = 'greet' | 'threaten' | 'snatch' | 'order' | 'grab' | 'rob' | 'extort';
 
 export const TALK_LABELS: Record<TalkOption, string> = {
   greet: 'সালাম দাও',
@@ -10,6 +11,8 @@ export const TALK_LABELS: Record<TalkOption, string> = {
   snatch: 'ছিনতাই',
   order: 'অর্ডার',
   grab: 'ছিনিয়ে নাও',
+  rob: 'ক্যাশ লুট',
+  extort: 'চাঁদা চাও',
 };
 
 export interface NpcDef {
@@ -44,6 +47,9 @@ export class Npc {
   idleTimer: number;
   /** 0..1 fear after threats/snatches; makes them flinch. */
   fear = 0;
+  /** Cash box of a stall/shop (robbery & extortion); null for passers-by. */
+  readonly till: ShopTill | null;
+  private handsUpTimer = 0;
 
   constructor(readonly def: NpcDef) {
     this.humanoid = new Humanoid(def.look ?? NPC_LOOKS[def.speaker]);
@@ -52,11 +58,16 @@ export class Npc {
     this.humanoid.root.rotation.y = def.facing;
     this.wallet = 150 + Math.floor(Math.random() * 450);
     this.idleTimer = 6 + Math.random() * 12;
+    this.till = def.kind === 'person' ? null : newTill();
   }
 
   get options(): TalkOption[] {
     const base: TalkOption[] = ['greet', 'threaten'];
     if (this.def.kind === 'stall' || this.def.kind === 'shop') base.splice(1, 0, 'order', 'grab');
+    if (this.till) {
+      if (canRob(this.till)) base.push('rob');
+      if (canExtort(this.till)) base.push('extort');
+    }
     if (this.snatchCooldown <= 0) base.push('snatch');
     return base;
   }
@@ -67,6 +78,18 @@ export class Npc {
     this.barkCooldown = Math.max(0, this.barkCooldown - dt);
     this.idleTimer -= dt;
     this.fear = Math.max(0, this.fear - dt * 0.1);
+    if (this.till) tickTill(this.till, dt);
+    if (this.handsUpTimer > 0) {
+      this.handsUpTimer -= dt;
+      if (this.handsUpTimer <= 0) this.humanoid.handsUp = false;
+    }
+  }
+
+  /** Hands up and scared for a few seconds (robbed at gunpoint). */
+  surrender(seconds: number) {
+    this.fear = 1;
+    this.humanoid.handsUp = true;
+    this.handsUpTimer = seconds;
   }
 
   update(dt: number, player: THREE.Vector3 | null) {

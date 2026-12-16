@@ -9,7 +9,9 @@ export type CrimeKind =
   | 'hitPedestrian'
   | 'assault'
   | 'shooting'
-  | 'copAssault';
+  | 'copAssault'
+  | 'robbery'
+  | 'extortion';
 
 export const CRIME_KINDS: CrimeKind[] = [
   'snatch',
@@ -22,6 +24,8 @@ export const CRIME_KINDS: CrimeKind[] = [
   'assault',
   'shooting',
   'copAssault',
+  'robbery',
+  'extortion',
 ];
 
 const STAR_WEIGHT: Record<CrimeKind, number> = {
@@ -37,6 +41,9 @@ const STAR_WEIGHT: Record<CrimeKind, number> = {
   assault: 0.3,
   shooting: 0.6,
   copAssault: 1,
+  // Shop robbery is a big deal (about a star); quiet protection money barely registers
+  robbery: 0.9,
+  extortion: 0.2,
 };
 
 /** Seconds without new crimes before one star cools off. */
@@ -101,6 +108,7 @@ export function redeemGoodDeeds(s: CrimeState, points: number): number {
   let spent = 0;
   const order: CrimeKind[] = [
     'copAssault',
+    'robbery',
     'shooting',
     'snatch',
     'carjack',
@@ -109,6 +117,7 @@ export function redeemGoodDeeds(s: CrimeState, points: number): number {
     'vehicleTheft',
     'grab',
     'threaten',
+    'extortion',
     'crash',
   ];
   while (points - spent >= GOOD_POINTS_PER_CRIME) {
@@ -151,6 +160,14 @@ const HEADLINES: Partial<Record<CrimeKind, string[]>> = {
   shooting: [
     'মোহাম্মদপুরে গুলির শব্দ! এলাকা ফাঁকা, সন্দেহে {hero}',
     'আকাশে গুলি ছুড়ে "ভাইরাল" হতে চাইল {heroName}',
+  ],
+  robbery: [
+    'দিনে-দুপুরে দোকানে ডাকাতি! ক্যাশ নিয়ে পালাল {hero}',
+    'দোকানদারের কান্না: "সারাদিনের বেচাকেনা নিয়া গেল {heroName}"',
+  ],
+  extortion: [
+    'তাজমহল রোডে চাঁদাবাজি, দোকানিরা মুখ খুলতে ভয় পান — অভিযোগ {hero}-এর বিরুদ্ধে',
+    '"নিরাপত্তা ফি" না দিলে বিপদ! নতুন চাঁদাবাজ {heroName}',
   ],
   copAssault: [
     'পুলিশের ওপর হামলা! {hero}-কে ধরতে বিশেষ অভিযান',

@@ -10,14 +10,14 @@
 ## Status snapshot
 | Field | Value |
 |---|---|
-| Last updated | 2026-11-27 |
+| Last updated | 2026-12-16 |
 | Updated by | Claude (Opus 5.5) |
 | Current phase | **LIVE: https://open-city-dhaka-swg5.vercel.app (Vercel + Neon Singapore). Acts 1–3 (15 missions), P0–P6 done, P7 ~90 %, P8 ~85 %** |
 | Overall progress | P0–P6 100 % · P1.5-B ~35 % (realistic models need owner downloads) · P7 ~90 % (rain + wet grip, load-shedding, HUD editor, haptics, auto-fire, battery saver, saved settings, culling done; real-phone perf test, radio, in-game phone, outfits left) · P8 ~70 % (ready to deploy; needs owner's Neon + Vercel) |
 | Game name | Working title **GTM: Great Thief Mostofa** ("Bangladesh's Most Wanted"), set in `brand.config.json`, changeable anytime (`docs/09-BRANDING.md`) |
 | GitHub repo | https://github.com/procoder-manik/open-city-dhaka (branch `main`) |
 | Database | **PostgreSQL 18 on Neon** (ap-southeast-1, pooled) via `DATABASE_URL` — live since 2026-11-22; embedded PGlite in `.data/` when unset (dev). Check: `pnpm db:check`, live: `pnpm --filter @game/web db:roundtrip <url>` |
-| Build status | `pnpm typecheck`, `lint`, `test` (70 unit), `build`, `e2e` (19 Playwright, desktop + phone) all pass locally (2026-11-21). CI run on GitHub not yet checked |
+| Build status | 2026-12-16: `typecheck`, `lint`, `test` (75 unit) pass; e2e 18 pass, 2 timeouts (different tests each run, phone project under load). Earlier: `test` (70 unit), `build`, `e2e` (19 Playwright, desktop + phone) all pass locally (2026-11-21). CI run on GitHub not yet checked |
 
 ## How to run
 ```bash
@@ -34,6 +34,7 @@ pnpm build && pnpm e2e
 #   act2-play.mjs / act3-play.mjs: full Act 2 / Act 3 play-throughs (every mission start → pass, real mechanics); exit 1 on any failure
 #   polish-check.mjs: wet braking, spray, blackout, haptics, touch auto-fire, battery saver
 #   station-check.mjs: low fuel, petrol pump (pay per litre, broke), garage repair + respray
+#   shop-check.mjs: shop robbery (refused bare-handed, at gunpoint) + extortion (চাঁদা) after a threat
 pnpm assets:icons   # regenerate PNG icons + share card after changing brand logos
 ```
 Deploy: see `docs/12-DEPLOY.md` (Vercel + Neon, env vars in `apps/web/.env.example`).
@@ -143,6 +144,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⏸ blocked
 **Owner:** on Vercel set `BETTER_AUTH_URL` and `NEXT_PUBLIC_SITE_URL` to `https://open-city-dhaka-swg5.vercel.app` (they still say localhost; the code copes, but keep them right — and update both if you add a custom domain). Fill `site.config.json` (donate, Google Form, socials). Play on a real phone and send feedback. Optional: Google login keys.
 
 **Next coding steps (recommended order):**
+0. (done 2026-12-16) shop robbery + extortion. Next gameplay picks: more guns + zoom-aim, back-to-back missions, more shopkeepers out in the OSM city (only the 2 home-block shops have tills now)
 1. Real-phone performance pass (actors are now culled off-screen; facing a crowd mobile headless ≈ 216 calls — if phones struggle, lower pools on Mobile or drop rain/shadows)
 2. Act 4 / new area (design doc: Dhanmondi–Farmgate); step kinds still missing: escort/deliver a passenger, timed checkpoints race vs AI
 3. Drive-by shooting, cop cars that ram/chase as physics vehicles, helicopter at 5 stars
@@ -279,3 +281,11 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⏸ blocked
 - Not verified: real frame rate after the fallback (couldn't watch the window). Owner: play on the laptop and check the FPS overlay (`/play?debug=1`).
 - "Baper Rasta": no public repo found; its sounds/art can't be copied anyway (copyright). Inspired-by only.
 - Next: shop robbery/extortion, more guns + zoom-aim, back-to-back missions, woman model + voices, car designs, bigger city, more traffic.
+
+## 2026-12-16 — shop robbery + extortion (চাঁদাবাজি)
+- New `gameplay/Shops.ts` (pure, 5 unit tests): every stall/shop NPC has a till (৳300–900). **ক্যাশ লুট** empties it — only with the pistol out or a scared shopkeeper (threaten first); otherwise they laugh it off. Till refills after 180 s. **চাঁদা চাও**: protection money ৳60–160 (+ up to 100 % for high notoriety) when scared, armed or notoriety ≥ 6; every 120 s per shop.
+- Crime kinds `robbery` (0.9 star) and `extortion` (0.2), headlines, redemption order. Old saves load fine (missing keys stay 0).
+- Shopkeeper raises hands for 6 s (`Npc.surrender`), robbery costs public love, gives notoriety. 16 new Bangla lines (hero rob/extort; shopkeeper + Mofiz chacha robbed / refuse / paid).
+- `debugInfo().npcs` now shows each NPC's till + talk options. Check: `node e2e/shop-check.mjs <outDir>` — all PASS in the real game.
+- Note: a fresh worktree install once left `next` missing (re-run `pnpm install`); `next start` with no `DATABASE_URL` once crashed with a V8 "Zone" out-of-memory — use the Playwright test env (empty `DATABASE_URL`, `PGLITE_DIR=.data/pglite-e2e`).
+- Next: more guns + zoom-aim, back-to-back missions, shopkeepers in the wider city, woman model + voices, car designs.
